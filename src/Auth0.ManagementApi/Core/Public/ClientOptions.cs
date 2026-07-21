@@ -37,9 +37,6 @@ public partial class ClientOptions
         set => SetBaseUrl(value);
     }
 
-    /// <summary>
-    /// Defaults to "{TENANT}.auth0.com".
-    /// </summary>
     public string? TenantDomain { get;
 #if NET5_0_OR_GREATER
         init;

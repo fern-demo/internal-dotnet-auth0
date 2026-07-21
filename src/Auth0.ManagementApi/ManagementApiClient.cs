@@ -17,7 +17,12 @@ public partial class ManagementApiClient : IManagementApiClient
         clientOptions ??= new ClientOptions();
         if ((clientOptions.TenantDomain != null) && !clientOptions.IsBaseUrlExplicitlySet)
         {
-            var _tenantDomain = clientOptions.TenantDomain ?? "{TENANT}.auth0.com";
+            var _tenantDomain =
+                clientOptions.TenantDomain
+                ?? throw new global::System.ArgumentException(
+                    "The 'TenantDomain' server URL variable has no default value and must be set.",
+                    nameof(clientOptions.TenantDomain)
+                );
             clientOptions.BaseUrl = $"https://{_tenantDomain}/api/v2";
         }
         var platformHeaders = new Headers(new Dictionary<string, string>() { });
