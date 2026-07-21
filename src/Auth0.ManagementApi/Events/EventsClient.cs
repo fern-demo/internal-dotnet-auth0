@@ -1,4 +1,5 @@
 using Auth0.ManagementApi.Core;
+using global::System.Net.ServerSentEvents;
 using global::System.Runtime.CompilerServices;
 using global::System.Text.Json;
 
@@ -36,39 +37,26 @@ public partial class EventsClient : IEventsClient
             .Add(options?.AdditionalHeaders)
             .BuildAsync()
             .ConfigureAwait(false);
-        var request_ = new JsonRequest
-        {
-            Method = HttpMethod.Get,
-            Path = "events",
-            QueryString = _queryString,
-            Headers = _headers,
-            Options = options,
-        };
         var response = await _client
-            .SendRequestAsync(request_, cancellationToken)
+            .SendRequestAsync(
+                new JsonRequest
+                {
+                    Method = HttpMethod.Get,
+                    Path = "events",
+                    QueryString = _queryString,
+                    Headers = _headers,
+                    Options = options,
+                },
+                cancellationToken
+            )
             .ConfigureAwait(false);
         if (response.StatusCode is >= 200 and < 400)
         {
-            async global::System.Threading.Tasks.Task<Auth0.ManagementApi.Core.ApiResponse> ReconnectAsync(
-                string lastEventId,
-                CancellationToken ct
-            )
-            {
-                var reconnectHeaders = new Dictionary<string, string>(
-                    request_.Headers,
-                    StringComparer.OrdinalIgnoreCase
-                );
-                reconnectHeaders["Last-Event-ID"] = lastEventId;
-                return await _client
-                    .SendRequestAsync(request_ with { Headers = reconnectHeaders }, ct)
-                    .ConfigureAwait(false);
-            }
-
             return new WithRawResponse<
                 IAsyncEnumerable<EventStreamSubscribeEventsResponseContent>
             >()
             {
-                Data = SubscribeAsyncBody(response, ReconnectAsync, options, cancellationToken),
+                Data = SubscribeAsyncBody(response, cancellationToken),
                 RawResponse = new Auth0.ManagementApi.RawResponse()
                 {
                     StatusCode = response.Raw.StatusCode,
@@ -179,22 +167,13 @@ public partial class EventsClient : IEventsClient
 
     private async IAsyncEnumerable<EventStreamSubscribeEventsResponseContent> SubscribeAsyncBody(
         ApiResponse response,
-        Func<string, CancellationToken, Task<ApiResponse>> reconnectFn,
-        RequestOptions? options,
         [EnumeratorCancellation] CancellationToken cancellationToken = default
     )
     {
         await foreach (
-            var item in SseReconnectHelper
-                .EnumerateWithReconnectAsync(
-                    response,
-                    reconnectFn,
-                    options?.MaxStreamReconnectAttempts,
-                    options?.DisableStreamReconnection ?? false,
-                    null,
-                    cancellationToken
-                )
-                .ConfigureAwait(false)
+            var item in SseParser
+                .Create(await response.Raw.Content.ReadAsStreamAsync())
+                .EnumerateAsync(cancellationToken)
         )
         {
             if (!string.IsNullOrEmpty(item.Data))
@@ -226,7 +205,7 @@ public partial class EventsClient : IEventsClient
     ///         FromTimestamp = "from_timestamp",
     ///         EventType = new List&lt;EventStreamSubscribeEventsEventTypeEnum?&gt;()
     ///         {
-    ///             EventStreamSubscribeEventsEventTypeEnum.ConnectionCreated,
+    ///             EventStreamSubscribeEventsEventTypeEnum.GroupCreated,
     ///         },
     ///     }
     /// );

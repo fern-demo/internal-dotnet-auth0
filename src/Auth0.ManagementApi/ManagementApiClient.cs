@@ -15,6 +15,11 @@ public partial class ManagementApiClient : IManagementApiClient
     public ManagementApiClient(string? token = null, ClientOptions? clientOptions = null)
     {
         clientOptions ??= new ClientOptions();
+        if ((clientOptions.TenantDomain != null) && !clientOptions.IsBaseUrlExplicitlySet)
+        {
+            var _tenantDomain = clientOptions.TenantDomain ?? "{TENANT}.auth0.com";
+            clientOptions.BaseUrl = $"https://{_tenantDomain}/api/v2";
+        }
         var platformHeaders = new Headers(new Dictionary<string, string>() { });
         foreach (var header in platformHeaders)
         {
@@ -54,7 +59,6 @@ public partial class ManagementApiClient : IManagementApiClient
         NetworkAcls = new NetworkAclsClient(_client);
         Organizations = new OrganizationsClient(_client);
         Prompts = new PromptsClient(_client);
-        RateLimitPolicies = new RateLimitPoliciesClient(_client);
         RefreshTokens = new RefreshTokensClient(_client);
         ResourceServers = new ResourceServersClient(_client);
         Roles = new RolesClient(_client);
@@ -122,8 +126,6 @@ public partial class ManagementApiClient : IManagementApiClient
     public IOrganizationsClient Organizations { get; }
 
     public IPromptsClient Prompts { get; }
-
-    public IRateLimitPoliciesClient RateLimitPolicies { get; }
 
     public IRefreshTokensClient RefreshTokens { get; }
 

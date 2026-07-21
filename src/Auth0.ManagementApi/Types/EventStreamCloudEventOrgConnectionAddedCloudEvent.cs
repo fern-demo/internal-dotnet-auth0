@@ -14,8 +14,11 @@ public record EventStreamCloudEventOrgConnectionAddedCloudEvent : IJsonOnDeseria
     private readonly IDictionary<string, JsonElement> _extensionData =
         new Dictionary<string, JsonElement>();
 
+    /// <summary>
+    /// The version of the CloudEvents specification which the event uses.
+    /// </summary>
     [JsonPropertyName("specversion")]
-    public required EventStreamCloudEventSpecVersionEnum Specversion { get; set; }
+    public required string Specversion { get; set; }
 
     [JsonPropertyName("type")]
     public required EventStreamCloudEventOrgConnectionAddedCloudEventTypeEnum Type { get; set; }

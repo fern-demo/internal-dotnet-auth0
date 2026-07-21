@@ -441,6 +441,20 @@ public readonly record struct OauthScope : IStringEnum
     public static readonly OauthScope ReadEvents = new(Values.ReadEvents);
 
     /// <summary>
+    /// Read Federated Connections Tokens
+    /// </summary>
+    public static readonly OauthScope ReadFederatedConnectionsTokens = new(
+        Values.ReadFederatedConnectionsTokens
+    );
+
+    /// <summary>
+    /// Delete Federated Connections Tokens
+    /// </summary>
+    public static readonly OauthScope DeleteFederatedConnectionsTokens = new(
+        Values.DeleteFederatedConnectionsTokens
+    );
+
+    /// <summary>
     /// Create Flows
     /// </summary>
     public static readonly OauthScope CreateFlows = new(Values.CreateFlows);
@@ -532,21 +546,6 @@ public readonly record struct OauthScope : IStringEnum
     /// Read Group Members
     /// </summary>
     public static readonly OauthScope ReadGroupMembers = new(Values.ReadGroupMembers);
-
-    /// <summary>
-    /// Create Group Roles
-    /// </summary>
-    public static readonly OauthScope CreateGroupRoles = new(Values.CreateGroupRoles);
-
-    /// <summary>
-    /// Read Group Roles
-    /// </summary>
-    public static readonly OauthScope ReadGroupRoles = new(Values.ReadGroupRoles);
-
-    /// <summary>
-    /// Delete Group Roles
-    /// </summary>
-    public static readonly OauthScope DeleteGroupRoles = new(Values.DeleteGroupRoles);
 
     /// <summary>
     /// Read Groups
@@ -745,32 +744,6 @@ public readonly record struct OauthScope : IStringEnum
     );
 
     /// <summary>
-    /// Create Organization Group Roles
-    /// </summary>
-    public static readonly OauthScope CreateOrganizationGroupRoles = new(
-        Values.CreateOrganizationGroupRoles
-    );
-
-    /// <summary>
-    /// Read Organization Group Roles
-    /// </summary>
-    public static readonly OauthScope ReadOrganizationGroupRoles = new(
-        Values.ReadOrganizationGroupRoles
-    );
-
-    /// <summary>
-    /// Delete Organization Group Roles
-    /// </summary>
-    public static readonly OauthScope DeleteOrganizationGroupRoles = new(
-        Values.DeleteOrganizationGroupRoles
-    );
-
-    /// <summary>
-    /// Read Organization Groups
-    /// </summary>
-    public static readonly OauthScope ReadOrganizationGroups = new(Values.ReadOrganizationGroups);
-
-    /// <summary>
     /// Create Organization Invitations
     /// </summary>
     public static readonly OauthScope CreateOrganizationInvitations = new(
@@ -789,20 +762,6 @@ public readonly record struct OauthScope : IStringEnum
     /// </summary>
     public static readonly OauthScope DeleteOrganizationInvitations = new(
         Values.DeleteOrganizationInvitations
-    );
-
-    /// <summary>
-    /// Read Organization Member Effective Roles
-    /// </summary>
-    public static readonly OauthScope ReadOrganizationMemberEffectiveRoles = new(
-        Values.ReadOrganizationMemberEffectiveRoles
-    );
-
-    /// <summary>
-    /// Read Organization Member Role Source Groups
-    /// </summary>
-    public static readonly OauthScope ReadOrganizationMemberRoleSourceGroups = new(
-        Values.ReadOrganizationMemberRoleSourceGroups
     );
 
     /// <summary>
@@ -921,26 +880,6 @@ public readonly record struct OauthScope : IStringEnum
     /// Update Prompts
     /// </summary>
     public static readonly OauthScope UpdatePrompts = new(Values.UpdatePrompts);
-
-    /// <summary>
-    /// Create Rate Limit Policies
-    /// </summary>
-    public static readonly OauthScope CreateRateLimitPolicies = new(Values.CreateRateLimitPolicies);
-
-    /// <summary>
-    /// Read Rate Limit Policies
-    /// </summary>
-    public static readonly OauthScope ReadRateLimitPolicies = new(Values.ReadRateLimitPolicies);
-
-    /// <summary>
-    /// Update Rate Limit Policies
-    /// </summary>
-    public static readonly OauthScope UpdateRateLimitPolicies = new(Values.UpdateRateLimitPolicies);
-
-    /// <summary>
-    /// Delete Rate Limit Policies
-    /// </summary>
-    public static readonly OauthScope DeleteRateLimitPolicies = new(Values.DeleteRateLimitPolicies);
 
     /// <summary>
     /// Read Refresh Tokens
@@ -1234,35 +1173,9 @@ public readonly record struct OauthScope : IStringEnum
     );
 
     /// <summary>
-    /// Read User Effective Permissions
-    /// </summary>
-    public static readonly OauthScope ReadUserEffectivePermissions = new(
-        Values.ReadUserEffectivePermissions
-    );
-
-    /// <summary>
-    /// Read User Effective Roles
-    /// </summary>
-    public static readonly OauthScope ReadUserEffectiveRoles = new(Values.ReadUserEffectiveRoles);
-
-    /// <summary>
     /// Read User Idp Tokens
     /// </summary>
     public static readonly OauthScope ReadUserIdpTokens = new(Values.ReadUserIdpTokens);
-
-    /// <summary>
-    /// Read User Permission Source Roles
-    /// </summary>
-    public static readonly OauthScope ReadUserPermissionSourceRoles = new(
-        Values.ReadUserPermissionSourceRoles
-    );
-
-    /// <summary>
-    /// Read User Role Source Groups
-    /// </summary>
-    public static readonly OauthScope ReadUserRoleSourceGroups = new(
-        Values.ReadUserRoleSourceGroups
-    );
 
     /// <summary>
     /// Create User Tickets
@@ -1813,6 +1726,17 @@ public readonly record struct OauthScope : IStringEnum
         public const string ReadEvents = "read:events";
 
         /// <summary>
+        /// Read Federated Connections Tokens
+        /// </summary>
+        public const string ReadFederatedConnectionsTokens = "read:federated_connections_tokens";
+
+        /// <summary>
+        /// Delete Federated Connections Tokens
+        /// </summary>
+        public const string DeleteFederatedConnectionsTokens =
+            "delete:federated_connections_tokens";
+
+        /// <summary>
         /// Create Flows
         /// </summary>
         public const string CreateFlows = "create:flows";
@@ -1896,21 +1820,6 @@ public readonly record struct OauthScope : IStringEnum
         /// Read Group Members
         /// </summary>
         public const string ReadGroupMembers = "read:group_members";
-
-        /// <summary>
-        /// Create Group Roles
-        /// </summary>
-        public const string CreateGroupRoles = "create:group_roles";
-
-        /// <summary>
-        /// Read Group Roles
-        /// </summary>
-        public const string ReadGroupRoles = "read:group_roles";
-
-        /// <summary>
-        /// Delete Group Roles
-        /// </summary>
-        public const string DeleteGroupRoles = "delete:group_roles";
 
         /// <summary>
         /// Read Groups
@@ -2087,26 +1996,6 @@ public readonly record struct OauthScope : IStringEnum
             "delete:organization_discovery_domains";
 
         /// <summary>
-        /// Create Organization Group Roles
-        /// </summary>
-        public const string CreateOrganizationGroupRoles = "create:organization_group_roles";
-
-        /// <summary>
-        /// Read Organization Group Roles
-        /// </summary>
-        public const string ReadOrganizationGroupRoles = "read:organization_group_roles";
-
-        /// <summary>
-        /// Delete Organization Group Roles
-        /// </summary>
-        public const string DeleteOrganizationGroupRoles = "delete:organization_group_roles";
-
-        /// <summary>
-        /// Read Organization Groups
-        /// </summary>
-        public const string ReadOrganizationGroups = "read:organization_groups";
-
-        /// <summary>
         /// Create Organization Invitations
         /// </summary>
         public const string CreateOrganizationInvitations = "create:organization_invitations";
@@ -2120,18 +2009,6 @@ public readonly record struct OauthScope : IStringEnum
         /// Delete Organization Invitations
         /// </summary>
         public const string DeleteOrganizationInvitations = "delete:organization_invitations";
-
-        /// <summary>
-        /// Read Organization Member Effective Roles
-        /// </summary>
-        public const string ReadOrganizationMemberEffectiveRoles =
-            "read:organization_member_effective_roles";
-
-        /// <summary>
-        /// Read Organization Member Role Source Groups
-        /// </summary>
-        public const string ReadOrganizationMemberRoleSourceGroups =
-            "read:organization_member_role_source_groups";
 
         /// <summary>
         /// Create Organization Member Roles
@@ -2237,26 +2114,6 @@ public readonly record struct OauthScope : IStringEnum
         /// Update Prompts
         /// </summary>
         public const string UpdatePrompts = "update:prompts";
-
-        /// <summary>
-        /// Create Rate Limit Policies
-        /// </summary>
-        public const string CreateRateLimitPolicies = "create:rate_limit_policies";
-
-        /// <summary>
-        /// Read Rate Limit Policies
-        /// </summary>
-        public const string ReadRateLimitPolicies = "read:rate_limit_policies";
-
-        /// <summary>
-        /// Update Rate Limit Policies
-        /// </summary>
-        public const string UpdateRateLimitPolicies = "update:rate_limit_policies";
-
-        /// <summary>
-        /// Delete Rate Limit Policies
-        /// </summary>
-        public const string DeleteRateLimitPolicies = "delete:rate_limit_policies";
 
         /// <summary>
         /// Read Refresh Tokens
@@ -2526,29 +2383,9 @@ public readonly record struct OauthScope : IStringEnum
         public const string DeleteUserAttributeProfiles = "delete:user_attribute_profiles";
 
         /// <summary>
-        /// Read User Effective Permissions
-        /// </summary>
-        public const string ReadUserEffectivePermissions = "read:user_effective_permissions";
-
-        /// <summary>
-        /// Read User Effective Roles
-        /// </summary>
-        public const string ReadUserEffectiveRoles = "read:user_effective_roles";
-
-        /// <summary>
         /// Read User Idp Tokens
         /// </summary>
         public const string ReadUserIdpTokens = "read:user_idp_tokens";
-
-        /// <summary>
-        /// Read User Permission Source Roles
-        /// </summary>
-        public const string ReadUserPermissionSourceRoles = "read:user_permission_source_roles";
-
-        /// <summary>
-        /// Read User Role Source Groups
-        /// </summary>
-        public const string ReadUserRoleSourceGroups = "read:user_role_source_groups";
 
         /// <summary>
         /// Create User Tickets

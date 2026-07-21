@@ -928,7 +928,7 @@ public partial class ProvidersClient : IProvidersClient
     }
 
     /// <summary>
-    /// Retrieve a list of [phone providers](https://auth0.com/docs/customize/phone-messages/configure-phone-messaging-providers) details set for a Tenant. A list of fields to include or exclude may also be specified.
+    /// Retrieve a list of <see href="https://auth0.com/docs/customize/phone-messages/configure-phone-messaging-providers">phone providers</see> details set for a Tenant. A list of fields to include or exclude may also be specified.
     /// </summary>
     /// <example><code>
     /// await client.Branding.Phone.Providers.ListAsync(
@@ -947,8 +947,8 @@ public partial class ProvidersClient : IProvidersClient
     }
 
     /// <summary>
-    /// Create a [phone provider](https://auth0.com/docs/customize/phone-messages/configure-phone-messaging-providers).
-    /// The `credentials` object requires different properties depending on the phone provider (which is specified using the `name` property).
+    /// Create a <see href="https://auth0.com/docs/customize/phone-messages/configure-phone-messaging-providers">phone provider</see>.
+    /// The <c>credentials</c> object requires different properties depending on the phone provider (which is specified using the <c>name</c> property).
     /// </summary>
     /// <example><code>
     /// await client.Branding.Phone.Providers.CreateAsync(
@@ -971,7 +971,7 @@ public partial class ProvidersClient : IProvidersClient
     }
 
     /// <summary>
-    /// Retrieve [phone provider](https://auth0.com/docs/customize/phone-messages/configure-phone-messaging-providers) details. A list of fields to include or exclude may also be specified.
+    /// Retrieve <see href="https://auth0.com/docs/customize/phone-messages/configure-phone-messaging-providers">phone provider</see> details. A list of fields to include or exclude may also be specified.
     /// </summary>
     /// <example><code>
     /// await client.Branding.Phone.Providers.GetAsync("id");
@@ -1003,8 +1003,8 @@ public partial class ProvidersClient : IProvidersClient
     }
 
     /// <summary>
-    /// Update a [phone provider](https://auth0.com/docs/customize/phone-messages/configure-phone-messaging-providers).
-    /// The `credentials` object requires different properties depending on the phone provider (which is specified using the `name` property).
+    /// Update a <see href="https://auth0.com/docs/customize/phone-messages/configure-phone-messaging-providers">phone provider</see>.
+    /// The <c>credentials</c> object requires different properties depending on the phone provider (which is specified using the <c>name</c> property).
     /// </summary>
     /// <example><code>
     /// await client.Branding.Phone.Providers.UpdateAsync(

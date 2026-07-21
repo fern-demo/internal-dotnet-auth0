@@ -14,7 +14,7 @@ public partial interface IRefreshTokensClient
     );
 
     /// <summary>
-    /// Revoke refresh tokens in bulk by ID list, user, user+client, or user+client+audience.
+    /// Revoke refresh tokens in bulk by ID list, user, user+client, or client.
     /// </summary>
     WithRawResponseTask RevokeAsync(
         RevokeRefreshTokensRequestContent request,

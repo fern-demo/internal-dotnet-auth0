@@ -18,9 +18,12 @@ public record UserIdentitySchema : IJsonOnDeserialized
     [JsonPropertyName("connection")]
     public string? Connection { get; set; }
 
+    /// <summary>
+    /// Unique identifier of the user user for this identity.
+    /// </summary>
     [Optional]
     [JsonPropertyName("user_id")]
-    public UserId? UserId { get; set; }
+    public string? UserId { get; set; }
 
     [Optional]
     [JsonPropertyName("provider")]

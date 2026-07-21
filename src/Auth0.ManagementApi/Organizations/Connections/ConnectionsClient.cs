@@ -298,18 +298,6 @@ public partial class ConnectionsClient : IConnectionsClient
                                 Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
                             }
                         );
-                    case 404:
-                        throw new NotFoundError(
-                            JsonUtils.Deserialize<object>(responseBody),
-                            rawResponse: new Auth0.ManagementApi.RawResponse()
-                            {
-                                StatusCode = response.Raw.StatusCode,
-                                Url =
-                                    response.Raw.RequestMessage?.RequestUri
-                                    ?? new Uri("about:blank"),
-                                Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
-                            }
-                        );
                     case 409:
                         throw new ConflictError(
                             JsonUtils.Deserialize<object>(responseBody),

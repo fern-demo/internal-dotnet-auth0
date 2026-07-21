@@ -15,16 +15,16 @@ public record ConnectionAuthenticationMethods : IJsonOnDeserialized
         new Dictionary<string, JsonElement>();
 
     [Optional]
-    [JsonPropertyName("password")]
-    public ConnectionPasswordAuthenticationMethod? Password { get; set; }
+    [JsonPropertyName("email_otp")]
+    public ConnectionEmailOtpAuthenticationMethod? EmailOtp { get; set; }
 
     [Optional]
     [JsonPropertyName("passkey")]
     public ConnectionPasskeyAuthenticationMethod? Passkey { get; set; }
 
     [Optional]
-    [JsonPropertyName("email_otp")]
-    public ConnectionEmailOtpAuthenticationMethod? EmailOtp { get; set; }
+    [JsonPropertyName("password")]
+    public ConnectionPasswordAuthenticationMethod? Password { get; set; }
 
     [Optional]
     [JsonPropertyName("phone_otp")]

@@ -13,10 +13,10 @@ public partial class ClientGrantsClient : IClientGrantsClient
         Organizations = new Auth0.ManagementApi.ClientGrants.OrganizationsClient(_client);
     }
 
-    public Auth0.ManagementApi.ClientGrants.IOrganizationsClient Organizations { get; }
+    public ClientGrants.IOrganizationsClient Organizations { get; }
 
     /// <summary>
-    /// Retrieve a list of [client grants](https://auth0.com/docs/get-started/applications/application-access-to-apis-client-grants), including the scopes associated with the application/API pair.
+    /// Retrieve a list of <see href="https://auth0.com/docs/get-started/applications/application-access-to-apis-client-grants">client grants</see>, including the scopes associated with the application/API pair.
     /// </summary>
     private WithRawResponseTask<ListClientGrantPaginatedResponseContent> ListInternalAsync(
         ListClientGrantsRequestParameters request,
@@ -757,7 +757,7 @@ public partial class ClientGrantsClient : IClientGrantsClient
     }
 
     /// <summary>
-    /// Retrieve a list of [client grants](https://auth0.com/docs/get-started/applications/application-access-to-apis-client-grants), including the scopes associated with the application/API pair.
+    /// Retrieve a list of <see href="https://auth0.com/docs/get-started/applications/application-access-to-apis-client-grants">client grants</see>, including the scopes associated with the application/API pair.
     /// </summary>
     /// <example><code>
     /// await client.ClientGrants.ListAsync(
@@ -808,7 +808,7 @@ public partial class ClientGrantsClient : IClientGrantsClient
     }
 
     /// <summary>
-    /// Create a client grant for a machine-to-machine login flow. To learn more, read [Client Credential Flow](https://www.auth0.com/docs/get-started/authentication-and-authorization-flow/client-credentials-flow).
+    /// Create a client grant for a machine-to-machine login flow. To learn more, read <see href="https://www.auth0.com/docs/get-started/authentication-and-authorization-flow/client-credentials-flow">Client Credential Flow</see>.
     /// </summary>
     /// <example><code>
     /// await client.ClientGrants.CreateAsync(
@@ -827,7 +827,7 @@ public partial class ClientGrantsClient : IClientGrantsClient
     }
 
     /// <summary>
-    /// Retrieve a single [client grant](https://auth0.com/docs/get-started/applications/application-access-to-apis-client-grants), including the
+    /// Retrieve a single <see href="https://auth0.com/docs/get-started/applications/application-access-to-apis-client-grants">client grant</see>, including the
     /// scopes associated with the application/API pair.
     /// </summary>
     /// <example><code>
@@ -845,7 +845,7 @@ public partial class ClientGrantsClient : IClientGrantsClient
     }
 
     /// <summary>
-    /// Delete the [Client Credential Flow](https://www.auth0.com/docs/get-started/authentication-and-authorization-flow/client-credentials-flow) from your machine-to-machine application.
+    /// Delete the <see href="https://www.auth0.com/docs/get-started/authentication-and-authorization-flow/client-credentials-flow">Client Credential Flow</see> from your machine-to-machine application.
     /// </summary>
     /// <example><code>
     /// await client.ClientGrants.DeleteAsync("id");

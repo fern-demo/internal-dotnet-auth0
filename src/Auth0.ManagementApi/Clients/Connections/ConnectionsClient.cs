@@ -14,10 +14,15 @@ public partial class ConnectionsClient : IConnectionsClient
     }
 
     /// <summary>
-    /// Retrieve all connections that are enabled for the specified [Application](https://www.auth0.com/docs/get-started/applications), using checkpoint pagination. A list of fields to include or exclude for each connection may also be specified.
-    ///
-    /// - This endpoint requires the `read:connections` scope and any one of `read:clients` or `read:client_summary`.
-    /// - **Note**: The first time you call this endpoint, omit the `from` parameter. If there are more results, a `next` value is included in the response. You can use this for subsequent API calls. When `next` is no longer included in the response, no further results are remaining.
+    /// Retrieve all connections that are enabled for the specified <see href="https://www.auth0.com/docs/get-started/applications"> Application</see>, using checkpoint pagination. A list of fields to include or exclude for each connection may also be specified.
+    /// <list type="bullet">
+    ///   <item><description>
+    ///     This endpoint requires the <c>read:connections</c> scope and any one of <c>read:clients</c> or <c>read:client_summary</c>.
+    ///   </description></item>
+    ///   <item><description>
+    ///     <b>Note</b>: The first time you call this endpoint, omit the <c>from</c> parameter. If there are more results, a <c>next</c> value is included in the response. You can use this for subsequent API calls. When <c>next</c> is no longer included in the response, no further results are remaining.
+    ///   </description></item>
+    /// </list>
     /// </summary>
     private WithRawResponseTask<ListClientConnectionsResponseContent> GetInternalAsync(
         string id,
@@ -176,6 +181,18 @@ public partial class ConnectionsClient : IConnectionsClient
                                 Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
                             }
                         );
+                    case 500:
+                        throw new InternalServerError(
+                            JsonUtils.Deserialize<object>(responseBody),
+                            rawResponse: new Auth0.ManagementApi.RawResponse()
+                            {
+                                StatusCode = response.Raw.StatusCode,
+                                Url =
+                                    response.Raw.RequestMessage?.RequestUri
+                                    ?? new Uri("about:blank"),
+                                Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
+                            }
+                        );
                 }
             }
             catch (JsonException)
@@ -197,10 +214,15 @@ public partial class ConnectionsClient : IConnectionsClient
     }
 
     /// <summary>
-    /// Retrieve all connections that are enabled for the specified [Application](https://www.auth0.com/docs/get-started/applications), using checkpoint pagination. A list of fields to include or exclude for each connection may also be specified.
-    ///
-    /// - This endpoint requires the `read:connections` scope and any one of `read:clients` or `read:client_summary`.
-    /// - **Note**: The first time you call this endpoint, omit the `from` parameter. If there are more results, a `next` value is included in the response. You can use this for subsequent API calls. When `next` is no longer included in the response, no further results are remaining.
+    /// Retrieve all connections that are enabled for the specified <see href="https://www.auth0.com/docs/get-started/applications"> Application</see>, using checkpoint pagination. A list of fields to include or exclude for each connection may also be specified.
+    /// <list type="bullet">
+    ///   <item><description>
+    ///     This endpoint requires the <c>read:connections</c> scope and any one of <c>read:clients</c> or <c>read:client_summary</c>.
+    ///   </description></item>
+    ///   <item><description>
+    ///     <b>Note</b>: The first time you call this endpoint, omit the <c>from</c> parameter. If there are more results, a <c>next</c> value is included in the response. You can use this for subsequent API calls. When <c>next</c> is no longer included in the response, no further results are remaining.
+    ///   </description></item>
+    /// </list>
     /// </summary>
     /// <example><code>
     /// await client.Clients.Connections.GetAsync(
@@ -215,7 +237,7 @@ public partial class ConnectionsClient : IConnectionsClient
     ///     }
     /// );
     /// </code></example>
-    public async Task<Pager<ConnectionForList>> GetAsync(
+    public async Task<Pager<ConnectionResponseContent>> GetAsync(
         string id,
         ConnectionsGetRequest request,
         RequestOptions? options = null,
@@ -231,7 +253,7 @@ public partial class ConnectionsClient : IConnectionsClient
             RequestOptions?,
             ListClientConnectionsResponseContent,
             string?,
-            ConnectionForList
+            ConnectionResponseContent
         >
             .CreateInstanceAsync(
                 request,

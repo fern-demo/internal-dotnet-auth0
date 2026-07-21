@@ -8,7 +8,7 @@ using global::System.Text.Json.Serialization;
 namespace Auth0.ManagementApi;
 
 /// <summary>
-/// Unique identifier of the user for this identity.
+/// user_id of the secondary user account being linked.
 /// </summary>
 [JsonConverter(typeof(UserId.JsonConverter))]
 [Serializable]

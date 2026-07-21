@@ -16,7 +16,7 @@ public record GetConnectionRequestParameters
     /// <c>true</c> if the fields specified are to be included in the result, <c>false</c> otherwise (defaults to <c>true</c>)
     /// </summary>
     [JsonIgnore]
-    public Optional<bool?> IncludeFields { get; set; }
+    public Optional<bool?> IncludeFields { get; set; } = true;
 
     /// <inheritdoc />
     public override string ToString()

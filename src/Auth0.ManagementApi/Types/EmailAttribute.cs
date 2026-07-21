@@ -16,7 +16,7 @@ public record EmailAttribute : IJsonOnDeserialized
 
     [Optional]
     [JsonPropertyName("identifier")]
-    public EmailAttributeIdentifier? Identifier { get; set; }
+    public ConnectionEmailAttributeIdentifier? Identifier { get; set; }
 
     /// <summary>
     /// Determines if the attribute is unique in a given connection

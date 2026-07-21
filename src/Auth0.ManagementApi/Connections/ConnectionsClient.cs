@@ -29,23 +29,25 @@ public partial class ConnectionsClient : IConnectionsClient
     public Auth0.ManagementApi.Connections.IUsersClient Users { get; }
 
     /// <summary>
-    /// Retrieves detailed list of all [connections](https://auth0.com/docs/authenticate/identity-providers) that match the specified strategy. If no strategy is provided, all connections within your tenant are retrieved. This action can accept a list of fields to include or exclude from the resulting list of connections.
+    /// Retrieves detailed list of all <see href="https://auth0.com/docs/authenticate/identity-providers">connections</see> that match the specified strategy. If no strategy is provided, all connections within your tenant are retrieved. This action can accept a list of fields to include or exclude from the resulting list of connections.
     ///
     /// This endpoint supports two types of pagination:
-    ///
-    /// - Offset pagination
-    /// - Checkpoint pagination
+    /// <list type="bullet">
+    /// <item><description>Offset pagination</description></item>
+    /// <item><description>Checkpoint pagination</description></item>
+    /// </list>
     ///
     /// Checkpoint pagination must be used if you need to retrieve more than 1000 connections.
     ///
-    /// **Checkpoint Pagination**
+    /// <para>Checkpoint Pagination</para>
     ///
     /// To search by checkpoint, use the following parameters:
+    /// <list type="bullet">
+    /// <item><description><c>from</c>: Optional id from which to start selection.</description></item>
+    /// <item><description><c>take</c>: The total amount of entries to retrieve when using the from parameter. Defaults to 50.</description></item>
+    /// </list>
     ///
-    /// - `from`: Optional id from which to start selection.
-    /// - `take`: The total amount of entries to retrieve when using the from parameter. Defaults to 50.
-    ///
-    /// **Note**: The first time you call this endpoint using checkpoint pagination, omit the `from` parameter. If there are more results, a `next` value is included in the response. You can use this for subsequent API calls. When `next` is no longer included in the response, no pages are remaining.
+    /// <b>Note</b>: The first time you call this endpoint using checkpoint pagination, omit the <c>from</c> parameter. If there are more results, a <c>next</c> value is included in the response. You can use this for subsequent API calls. When <c>next</c> is no longer included in the response, no pages are remaining.
     /// </summary>
     private WithRawResponseTask<ListConnectionsCheckpointPaginatedResponseContent> ListInternalAsync(
         ListConnectionsQueryParameters request,
@@ -191,6 +193,18 @@ public partial class ConnectionsClient : IConnectionsClient
                                 Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
                             }
                         );
+                    case 500:
+                        throw new InternalServerError(
+                            JsonUtils.Deserialize<object>(responseBody),
+                            rawResponse: new Auth0.ManagementApi.RawResponse()
+                            {
+                                StatusCode = response.Raw.StatusCode,
+                                Url =
+                                    response.Raw.RequestMessage?.RequestUri
+                                    ?? new Uri("about:blank"),
+                                Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
+                            }
+                        );
                 }
             }
             catch (JsonException)
@@ -211,7 +225,7 @@ public partial class ConnectionsClient : IConnectionsClient
         }
     }
 
-    private async Task<WithRawResponse<CreateConnectionResponseContent>> CreateAsyncCore(
+    private async Task<WithRawResponse<ConnectionResponseContent>> CreateAsyncCore(
         CreateConnectionRequestContent request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
@@ -235,7 +249,6 @@ public partial class ConnectionsClient : IConnectionsClient
                     Body = request,
                     QueryString = _queryString,
                     Headers = _headers,
-                    ContentType = "application/json",
                     Options = options,
                 },
                 cancellationToken
@@ -248,10 +261,8 @@ public partial class ConnectionsClient : IConnectionsClient
                 .ConfigureAwait(false);
             try
             {
-                var responseData = JsonUtils.Deserialize<CreateConnectionResponseContent>(
-                    responseBody
-                )!;
-                return new WithRawResponse<CreateConnectionResponseContent>()
+                var responseData = JsonUtils.Deserialize<ConnectionResponseContent>(responseBody)!;
+                return new WithRawResponse<ConnectionResponseContent>()
                 {
                     Data = responseData,
                     RawResponse = new Auth0.ManagementApi.RawResponse()
@@ -346,6 +357,18 @@ public partial class ConnectionsClient : IConnectionsClient
                                 Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
                             }
                         );
+                    case 500:
+                        throw new InternalServerError(
+                            JsonUtils.Deserialize<object>(responseBody),
+                            rawResponse: new Auth0.ManagementApi.RawResponse()
+                            {
+                                StatusCode = response.Raw.StatusCode,
+                                Url =
+                                    response.Raw.RequestMessage?.RequestUri
+                                    ?? new Uri("about:blank"),
+                                Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
+                            }
+                        );
                 }
             }
             catch (JsonException)
@@ -366,7 +389,7 @@ public partial class ConnectionsClient : IConnectionsClient
         }
     }
 
-    private async Task<WithRawResponse<GetConnectionResponseContent>> GetAsyncCore(
+    private async Task<WithRawResponse<ConnectionResponseContent>> GetAsyncCore(
         string id,
         GetConnectionRequestParameters request,
         RequestOptions? options = null,
@@ -407,10 +430,8 @@ public partial class ConnectionsClient : IConnectionsClient
                 .ConfigureAwait(false);
             try
             {
-                var responseData = JsonUtils.Deserialize<GetConnectionResponseContent>(
-                    responseBody
-                )!;
-                return new WithRawResponse<GetConnectionResponseContent>()
+                var responseData = JsonUtils.Deserialize<ConnectionResponseContent>(responseBody)!;
+                return new WithRawResponse<ConnectionResponseContent>()
                 {
                     Data = responseData,
                     RawResponse = new Auth0.ManagementApi.RawResponse()
@@ -495,6 +516,18 @@ public partial class ConnectionsClient : IConnectionsClient
                         );
                     case 429:
                         throw new TooManyRequestsError(
+                            JsonUtils.Deserialize<object>(responseBody),
+                            rawResponse: new Auth0.ManagementApi.RawResponse()
+                            {
+                                StatusCode = response.Raw.StatusCode,
+                                Url =
+                                    response.Raw.RequestMessage?.RequestUri
+                                    ?? new Uri("about:blank"),
+                                Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
+                            }
+                        );
+                    case 500:
+                        throw new InternalServerError(
                             JsonUtils.Deserialize<object>(responseBody),
                             rawResponse: new Auth0.ManagementApi.RawResponse()
                             {
@@ -618,6 +651,18 @@ public partial class ConnectionsClient : IConnectionsClient
                                 Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
                             }
                         );
+                    case 500:
+                        throw new InternalServerError(
+                            JsonUtils.Deserialize<object>(responseBody),
+                            rawResponse: new Auth0.ManagementApi.RawResponse()
+                            {
+                                StatusCode = response.Raw.StatusCode,
+                                Url =
+                                    response.Raw.RequestMessage?.RequestUri
+                                    ?? new Uri("about:blank"),
+                                Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
+                            }
+                        );
                 }
             }
             catch (JsonException)
@@ -638,7 +683,7 @@ public partial class ConnectionsClient : IConnectionsClient
         }
     }
 
-    private async Task<WithRawResponse<UpdateConnectionResponseContent>> UpdateAsyncCore(
+    private async Task<WithRawResponse<ConnectionResponseContent>> UpdateAsyncCore(
         string id,
         UpdateConnectionRequestContent request,
         RequestOptions? options = null,
@@ -663,7 +708,6 @@ public partial class ConnectionsClient : IConnectionsClient
                     Body = request,
                     QueryString = _queryString,
                     Headers = _headers,
-                    ContentType = "application/json",
                     Options = options,
                 },
                 cancellationToken
@@ -676,10 +720,8 @@ public partial class ConnectionsClient : IConnectionsClient
                 .ConfigureAwait(false);
             try
             {
-                var responseData = JsonUtils.Deserialize<UpdateConnectionResponseContent>(
-                    responseBody
-                )!;
-                return new WithRawResponse<UpdateConnectionResponseContent>()
+                var responseData = JsonUtils.Deserialize<ConnectionResponseContent>(responseBody)!;
+                return new WithRawResponse<ConnectionResponseContent>()
                 {
                     Data = responseData,
                     RawResponse = new Auth0.ManagementApi.RawResponse()
@@ -776,6 +818,18 @@ public partial class ConnectionsClient : IConnectionsClient
                         );
                     case 429:
                         throw new TooManyRequestsError(
+                            JsonUtils.Deserialize<object>(responseBody),
+                            rawResponse: new Auth0.ManagementApi.RawResponse()
+                            {
+                                StatusCode = response.Raw.StatusCode,
+                                Url =
+                                    response.Raw.RequestMessage?.RequestUri
+                                    ?? new Uri("about:blank"),
+                                Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
+                            }
+                        );
+                    case 500:
+                        throw new InternalServerError(
                             JsonUtils.Deserialize<object>(responseBody),
                             rawResponse: new Auth0.ManagementApi.RawResponse()
                             {
@@ -935,23 +989,25 @@ public partial class ConnectionsClient : IConnectionsClient
     }
 
     /// <summary>
-    /// Retrieves detailed list of all [connections](https://auth0.com/docs/authenticate/identity-providers) that match the specified strategy. If no strategy is provided, all connections within your tenant are retrieved. This action can accept a list of fields to include or exclude from the resulting list of connections.
+    /// Retrieves detailed list of all <see href="https://auth0.com/docs/authenticate/identity-providers">connections</see> that match the specified strategy. If no strategy is provided, all connections within your tenant are retrieved. This action can accept a list of fields to include or exclude from the resulting list of connections.
     ///
     /// This endpoint supports two types of pagination:
-    ///
-    /// - Offset pagination
-    /// - Checkpoint pagination
+    /// <list type="bullet">
+    /// <item><description>Offset pagination</description></item>
+    /// <item><description>Checkpoint pagination</description></item>
+    /// </list>
     ///
     /// Checkpoint pagination must be used if you need to retrieve more than 1000 connections.
     ///
-    /// **Checkpoint Pagination**
+    /// <para>Checkpoint Pagination</para>
     ///
     /// To search by checkpoint, use the following parameters:
+    /// <list type="bullet">
+    /// <item><description><c>from</c>: Optional id from which to start selection.</description></item>
+    /// <item><description><c>take</c>: The total amount of entries to retrieve when using the from parameter. Defaults to 50.</description></item>
+    /// </list>
     ///
-    /// - `from`: Optional id from which to start selection.
-    /// - `take`: The total amount of entries to retrieve when using the from parameter. Defaults to 50.
-    ///
-    /// **Note**: The first time you call this endpoint using checkpoint pagination, omit the `from` parameter. If there are more results, a `next` value is included in the response. You can use this for subsequent API calls. When `next` is no longer included in the response, no pages are remaining.
+    /// <b>Note</b>: The first time you call this endpoint using checkpoint pagination, omit the <c>from</c> parameter. If there are more results, a <c>next</c> value is included in the response. You can use this for subsequent API calls. When <c>next</c> is no longer included in the response, no pages are remaining.
     /// </summary>
     /// <example><code>
     /// await client.Connections.ListAsync(
@@ -966,7 +1022,7 @@ public partial class ConnectionsClient : IConnectionsClient
     ///     }
     /// );
     /// </code></example>
-    public async Task<Pager<ConnectionForList>> ListAsync(
+    public async Task<Pager<ConnectionResponseContent>> ListAsync(
         ListConnectionsQueryParameters request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
@@ -981,7 +1037,7 @@ public partial class ConnectionsClient : IConnectionsClient
             RequestOptions?,
             ListConnectionsCheckpointPaginatedResponseContent,
             string?,
-            ConnectionForList
+            ConnectionResponseContent
         >
             .CreateInstanceAsync(
                 request,
@@ -1001,32 +1057,57 @@ public partial class ConnectionsClient : IConnectionsClient
     }
 
     /// <summary>
-    /// Creates a new connection according to the JSON object received in `body`.
-    ///
-    /// **Note:** If a connection with the same name was recently deleted and had a large number of associated users, the deletion may still be processing. Creating a new connection with that name before the deletion completes may fail or produce unexpected results.
+    /// Creates a new connection according to the JSON object received in <c>body</c>.<br/>
     /// </summary>
     /// <example><code>
     /// await client.Connections.CreateAsync(
-    ///     new CreateConnectionRequestContent
+    ///     new CreateConnectionRequestContent(
+    ///         new CreateConnectionRequestContent.Ad(
+    ///             new CreateConnectionRequestContentAd
+    ///             {
+    ///                 Options = new ConnectionOptionsAd
+    ///                 {
+    ///                     TenantDomain = "corp.example.com",
+    ///                     DomainAliases = new List&lt;string&gt;() { "example.com", "corp.example.com" },
+    ///                     AgentIp = "10.0.0.42",
+    ///                     AgentVersion = "4.3.0",
+    ///                     AgentMode = false,
+    ///                     Kerberos = true,
+    ///                     BruteForceProtection = true,
+    ///                     DisableCache = false,
+    ///                     SetUserRootAttributes = ConnectionSetUserRootAttributesEnum.OnEachLogin,
+    ///                     Ips = new List&lt;string&gt;() { "10.0.0.0/24" },
+    ///                     NonPersistentAttrs = new List&lt;string&gt;() { "ethnicity", "gender" },
+    ///                 },
+    ///             }
+    ///         )
+    ///     )
     ///     {
-    ///         Name = "name",
-    ///         Strategy = ConnectionIdentityProviderEnum.Ad,
+    ///         DisplayName = "Corporate Active Directory",
+    ///         EnabledClients = new List&lt;string&gt;() { "AaiyAPdpYdesoKnqjj8HJqRn4T5titww" },
+    ///         IsDomainConnection = true,
+    ///         Metadata = new Dictionary&lt;string, string?&gt;()
+    ///         {
+    ///             { "environment", "production" },
+    ///             { "managed_by", "identity-team" },
+    ///         },
+    ///         Name = "corp-active-directory",
     ///     }
     /// );
     /// </code></example>
-    public WithRawResponseTask<CreateConnectionResponseContent> CreateAsync(
+    public WithRawResponseTask<ConnectionResponseContent> CreateAsync(
         CreateConnectionRequestContent request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     )
     {
-        return new WithRawResponseTask<CreateConnectionResponseContent>(
+        return new WithRawResponseTask<ConnectionResponseContent>(
             CreateAsyncCore(request, options, cancellationToken)
         );
     }
 
     /// <summary>
-    /// Retrieve details for a specified [connection](https://auth0.com/docs/authenticate/identity-providers) along with options that can be used for identity provider configuration.
+    /// Retrieve details for a specified <see href="https://auth0.com/docs/authenticate/identity-providers">connection</see> along with options that can be used for identity provider configuration.
     /// </summary>
     /// <example><code>
     /// await client.Connections.GetAsync(
@@ -1034,22 +1115,20 @@ public partial class ConnectionsClient : IConnectionsClient
     ///     new GetConnectionRequestParameters { Fields = "fields", IncludeFields = true }
     /// );
     /// </code></example>
-    public WithRawResponseTask<GetConnectionResponseContent> GetAsync(
+    public WithRawResponseTask<ConnectionResponseContent> GetAsync(
         string id,
         GetConnectionRequestParameters request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     )
     {
-        return new WithRawResponseTask<GetConnectionResponseContent>(
+        return new WithRawResponseTask<ConnectionResponseContent>(
             GetAsyncCore(id, request, options, cancellationToken)
         );
     }
 
     /// <summary>
-    /// Removes a specific [connection](https://auth0.com/docs/authenticate/identity-providers) from your tenant. This action cannot be undone. Once removed, users can no longer use this connection to authenticate.
-    ///
-    /// **Note:** If your connection has a large amount of users associated with it, please be aware that this operation can be long running after the response is returned and may impact concurrent [create connection](https://auth0.com/docs/api/management/v2/connections/post-connections) requests, if they use an identical connection name.
+    /// Removes a specific <see href="https://auth0.com/docs/authenticate/identity-providers">connection</see> from your tenant. This action cannot be undone. Once removed, users can no longer use this connection to authenticate.
     /// </summary>
     /// <example><code>
     /// await client.Connections.DeleteAsync("id");
@@ -1064,27 +1143,27 @@ public partial class ConnectionsClient : IConnectionsClient
     }
 
     /// <summary>
-    /// Update details for a specific [connection](https://auth0.com/docs/authenticate/identity-providers), including option properties for identity provider configuration.
+    /// Update details for a specific <see href="https://auth0.com/docs/authenticate/identity-providers">connection</see>, including option properties for identity provider configuration.
     ///
-    /// **Note**: If you use the `options` parameter, the entire `options` object is overridden. To avoid partial data or other issues, ensure all parameters are present when using this option.
+    /// <b>Note</b>: If you use the <c>options</c> parameter, the entire <c>options</c> object is overriden. To avoid partial data or other issues, ensure all parameters are present when using this option.
     /// </summary>
     /// <example><code>
-    /// await client.Connections.UpdateAsync("id", new UpdateConnectionRequestContent());
+    /// await client.Connections.UpdateAsync("id", new UpdateConnectionRequestContentAd());
     /// </code></example>
-    public WithRawResponseTask<UpdateConnectionResponseContent> UpdateAsync(
+    public WithRawResponseTask<ConnectionResponseContent> UpdateAsync(
         string id,
         UpdateConnectionRequestContent request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     )
     {
-        return new WithRawResponseTask<UpdateConnectionResponseContent>(
+        return new WithRawResponseTask<ConnectionResponseContent>(
             UpdateAsyncCore(id, request, options, cancellationToken)
         );
     }
 
     /// <summary>
-    /// Retrieves the status of an ad/ldap connection referenced by its `ID`. `200 OK` http status code response is returned  when the connection is online, otherwise a `404` status code is returned along with an error message
+    /// Retrieves the status of an ad/ldap connection referenced by its <c>ID</c>. <c>200 OK</c> http status code response is returned  when the connection is online, otherwise a <c>404</c> status code is returned along with an error message
     /// </summary>
     /// <example><code>
     /// await client.Connections.CheckStatusAsync("id");

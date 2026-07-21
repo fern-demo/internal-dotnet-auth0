@@ -248,7 +248,7 @@ public partial class MultifactorClient : IMultifactorClient
     }
 
     /// <summary>
-    /// Invalidate all remembered browsers across all [authentication factors](https://auth0.com/docs/multifactor-authentication) for a user.
+    /// Invalidate all remembered browsers across all <see href="https://auth0.com/docs/multifactor-authentication">authentication factors</see> for a user.
     /// </summary>
     /// <example><code>
     /// await client.Users.Multifactor.InvalidateRememberBrowserAsync("id");
@@ -265,7 +265,7 @@ public partial class MultifactorClient : IMultifactorClient
     }
 
     /// <summary>
-    /// Remove a [multifactor](https://auth0.com/docs/multifactor-authentication) authentication configuration from a user's account. This forces the user to manually reconfigure the multi-factor provider.
+    /// Remove a <see href="https://auth0.com/docs/multifactor-authentication">multifactor</see> authentication configuration from a user's account. This forces the user to manually reconfigure the multi-factor provider.
     /// </summary>
     /// <example><code>
     /// await client.Users.Multifactor.DeleteProviderAsync("id", UserMultifactorProviderEnum.Duo);

@@ -799,7 +799,7 @@ public partial class ScimConfigurationClient : IScimConfigurationClient
     }
 
     /// <summary>
-    /// Retrieves a scim configuration by its `connectionId`.
+    /// Retrieves a scim configuration by its <c>connectionId</c>.
     /// </summary>
     /// <example><code>
     /// await client.Connections.ScimConfiguration.GetAsync("id");
@@ -837,7 +837,7 @@ public partial class ScimConfigurationClient : IScimConfigurationClient
     }
 
     /// <summary>
-    /// Deletes a scim configuration by its `connectionId`.
+    /// Deletes a scim configuration by its <c>connectionId</c>.
     /// </summary>
     /// <example><code>
     /// await client.Connections.ScimConfiguration.DeleteAsync("id");
@@ -852,7 +852,7 @@ public partial class ScimConfigurationClient : IScimConfigurationClient
     }
 
     /// <summary>
-    /// Update a scim configuration by its `connectionId`.
+    /// Update a scim configuration by its <c>connectionId</c>.
     /// </summary>
     /// <example><code>
     /// await client.Connections.ScimConfiguration.UpdateAsync(
@@ -877,7 +877,7 @@ public partial class ScimConfigurationClient : IScimConfigurationClient
     }
 
     /// <summary>
-    /// Retrieves a scim configuration's default mapping by its `connectionId`.
+    /// Retrieves a scim configuration's default mapping by its <c>connectionId</c>.
     /// </summary>
     /// <example><code>
     /// await client.Connections.ScimConfiguration.GetDefaultMappingAsync("id");

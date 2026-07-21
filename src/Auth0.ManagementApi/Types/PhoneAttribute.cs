@@ -16,7 +16,7 @@ public record PhoneAttribute : IJsonOnDeserialized
 
     [Optional]
     [JsonPropertyName("identifier")]
-    public PhoneAttributeIdentifier? Identifier { get; set; }
+    public ConnectionPhoneAttributeIdentifier? Identifier { get; set; }
 
     /// <summary>
     /// Determines if property should be required for users

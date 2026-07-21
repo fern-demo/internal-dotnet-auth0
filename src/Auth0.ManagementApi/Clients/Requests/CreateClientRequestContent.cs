@@ -206,10 +206,6 @@ public record CreateClientRequestContent
     [JsonPropertyName("native_social_login")]
     public NativeSocialLogin? NativeSocialLogin { get; set; }
 
-    [Optional]
-    [JsonPropertyName("fedcm_login")]
-    public FedCmLogin? FedcmLogin { get; set; }
-
     [Nullable, Optional]
     [JsonPropertyName("refresh_token")]
     public Optional<ClientRefreshTokenConfiguration?> RefreshToken { get; set; }
@@ -254,10 +250,6 @@ public record CreateClientRequestContent
     [Optional]
     [JsonPropertyName("signed_request_object")]
     public ClientSignedRequestObjectWithPublicKey? SignedRequestObject { get; set; }
-
-    [Optional]
-    [JsonPropertyName("token_vault_privileged_access")]
-    public ClientTokenVaultPrivilegedAccessWithPublicKey? TokenVaultPrivilegedAccess { get; set; }
 
     [Nullable, Optional]
     [JsonPropertyName("compliance_level")]

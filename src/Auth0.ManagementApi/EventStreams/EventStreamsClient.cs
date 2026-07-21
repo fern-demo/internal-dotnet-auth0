@@ -985,7 +985,7 @@ public partial class EventStreamsClient : IEventStreamsClient
     ///     "id",
     ///     new CreateEventStreamTestEventRequestContent
     ///     {
-    ///         EventType = EventStreamTestEventTypeEnum.ConnectionCreated,
+    ///         EventType = EventStreamTestEventTypeEnum.GroupCreated,
     ///     }
     /// );
     /// </code></example>

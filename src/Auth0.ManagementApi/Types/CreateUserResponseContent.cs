@@ -52,19 +52,13 @@ public record CreateUserResponseContent : IJsonOnDeserialized, IJsonOnSerializin
     [JsonPropertyName("phone_verified")]
     public bool? PhoneVerified { get; set; }
 
-    /// <summary>
-    /// Date and time when this user was created.
-    /// </summary>
     [Optional]
     [JsonPropertyName("created_at")]
-    public DateTime? CreatedAt { get; set; }
+    public UserDateSchema? CreatedAt { get; set; }
 
-    /// <summary>
-    /// Date and time when this user was last updated/modified.
-    /// </summary>
     [Optional]
     [JsonPropertyName("updated_at")]
-    public DateTime? UpdatedAt { get; set; }
+    public UserDateSchema? UpdatedAt { get; set; }
 
     /// <summary>
     /// Array of user identity objects when accounts are linked.
@@ -110,32 +104,15 @@ public record CreateUserResponseContent : IJsonOnDeserialized, IJsonOnSerializin
     public IEnumerable<string>? Multifactor { get; set; }
 
     /// <summary>
-    /// Last date and time this user's multi-factor authentication providers were updated.
-    /// </summary>
-    [Optional]
-    [JsonPropertyName("multifactor_last_modified")]
-    public DateTime? MultifactorLastModified { get; set; }
-
-    /// <summary>
     /// Last IP address from which this user logged in.
     /// </summary>
     [Optional]
     [JsonPropertyName("last_ip")]
     public string? LastIp { get; set; }
 
-    /// <summary>
-    /// Last date and time this user logged in.
-    /// </summary>
     [Optional]
     [JsonPropertyName("last_login")]
-    public DateTime? LastLogin { get; set; }
-
-    /// <summary>
-    /// Last date and time this user had their password reset.
-    /// </summary>
-    [Optional]
-    [JsonPropertyName("last_password_reset")]
-    public DateTime? LastPasswordReset { get; set; }
+    public UserDateSchema? LastLogin { get; set; }
 
     /// <summary>
     /// Total number of logins this user has performed.

@@ -36,13 +36,13 @@ public record ConnectionOptionsCommonOidc : IJsonOnDeserialized, IJsonOnSerializ
     [JsonPropertyName("dpop_signing_alg")]
     public ConnectionDpopSigningAlgEnum? DpopSigningAlg { get; set; }
 
+    [Nullable, Optional]
+    [JsonPropertyName("federated_connections_access_tokens")]
+    public Optional<ConnectionFederatedConnectionsAccessTokens?> FederatedConnectionsAccessTokens { get; set; }
+
     [Optional]
     [JsonPropertyName("icon_url")]
     public string? IconUrl { get; set; }
-
-    [Optional]
-    [JsonPropertyName("id_token_session_expiry_supported")]
-    public bool? IdTokenSessionExpirySupported { get; set; }
 
     [Nullable, Optional]
     [JsonPropertyName("id_token_signed_response_algs")]
