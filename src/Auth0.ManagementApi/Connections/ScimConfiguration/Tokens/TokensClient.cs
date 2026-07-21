@@ -361,7 +361,7 @@ public partial class TokensClient : ITokensClient
     }
 
     /// <summary>
-    /// Retrieves all scim tokens by its connection `id`.
+    /// Retrieves all scim tokens by its connection <c>id</c>.
     /// </summary>
     /// <example><code>
     /// await client.Connections.ScimConfiguration.Tokens.GetAsync("id");
@@ -399,7 +399,7 @@ public partial class TokensClient : ITokensClient
     }
 
     /// <summary>
-    /// Deletes a scim token by its connection `id` and `tokenId`.
+    /// Deletes a scim token by its connection <c>id</c> and <c>tokenId</c>.
     /// </summary>
     /// <example><code>
     /// await client.Connections.ScimConfiguration.Tokens.DeleteAsync("id", "tokenId");

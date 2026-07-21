@@ -13,9 +13,9 @@ public record ConnectionOptionsAuth0 : IJsonOnDeserialized, IJsonOnSerializing
     private readonly IDictionary<string, object?> _extensionData =
         new Dictionary<string, object?>();
 
-    [Optional]
+    [Nullable, Optional]
     [JsonPropertyName("attributes")]
-    public ConnectionAttributes? Attributes { get; set; }
+    public Optional<ConnectionAttributes?> Attributes { get; set; }
 
     [Nullable, Optional]
     [JsonPropertyName("authentication_methods")]

@@ -14,7 +14,7 @@ public partial class ModulesClient : IModulesClient
         Versions = new Auth0.ManagementApi.Actions.Modules.VersionsClient(_client);
     }
 
-    public Auth0.ManagementApi.Actions.Modules.IVersionsClient Versions { get; }
+    public Modules.IVersionsClient Versions { get; }
 
     /// <summary>
     /// Retrieve a paginated list of all Actions Modules with optional filtering and totals.

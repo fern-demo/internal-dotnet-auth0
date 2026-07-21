@@ -148,10 +148,6 @@ public record GetTenantSettingsResponseContent : IJsonOnDeserialized
     public IEnumerable<SupportedLocales>? EnabledLocales { get; set; }
 
     [Nullable, Optional]
-    [JsonPropertyName("security_headers")]
-    public Optional<TenantSettingsNullableSecurityHeaders?> SecurityHeaders { get; set; }
-
-    [Nullable, Optional]
     [JsonPropertyName("session_cookie")]
     public Optional<SessionCookieSchema?> SessionCookie { get; set; }
 
@@ -236,20 +232,9 @@ public record GetTenantSettingsResponseContent : IJsonOnDeserialized
     [JsonPropertyName("enable_ai_guide")]
     public bool? EnableAiGuide { get; set; }
 
-    /// <summary>
-    /// Whether session metadata is included in specific tenant logs (slo, oidc_backchannel_logout_failed, oidc_backchannel_logout_succeeded).
-    /// </summary>
-    [Optional]
-    [JsonPropertyName("include_session_metadata_in_tenant_logs")]
-    public bool? IncludeSessionMetadataInTenantLogs { get; set; }
-
     [Optional]
     [JsonPropertyName("dynamic_client_registration_security_mode")]
     public TenantSettingsDynamicClientRegistrationSecurityMode? DynamicClientRegistrationSecurityMode { get; set; }
-
-    [Optional]
-    [JsonPropertyName("country_codes")]
-    public TenantSettingsCountryCodesResponse? CountryCodes { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();

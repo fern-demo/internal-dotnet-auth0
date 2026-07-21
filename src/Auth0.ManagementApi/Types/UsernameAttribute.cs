@@ -16,7 +16,7 @@ public record UsernameAttribute : IJsonOnDeserialized
 
     [Optional]
     [JsonPropertyName("identifier")]
-    public UsernameAttributeIdentifier? Identifier { get; set; }
+    public ConnectionUsernameAttributeIdentifier? Identifier { get; set; }
 
     /// <summary>
     /// Determines if property should be required for users

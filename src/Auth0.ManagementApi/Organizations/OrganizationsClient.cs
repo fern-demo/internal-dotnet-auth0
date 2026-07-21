@@ -17,8 +17,6 @@ public partial class OrganizationsClient : IOrganizationsClient
         EnabledConnections = new EnabledConnectionsClient(_client);
         Invitations = new InvitationsClient(_client);
         Members = new Auth0.ManagementApi.Organizations.MembersClient(_client);
-        Groups = new Auth0.ManagementApi.Organizations.GroupsClient(_client);
-        Roles = new Auth0.ManagementApi.Organizations.Roles.RolesClient(_client);
     }
 
     public Auth0.ManagementApi.Organizations.IClientGrantsClient ClientGrants { get; }
@@ -33,28 +31,26 @@ public partial class OrganizationsClient : IOrganizationsClient
 
     public Auth0.ManagementApi.Organizations.IMembersClient Members { get; }
 
-    public Auth0.ManagementApi.Organizations.IGroupsClient Groups { get; }
-
-    public Auth0.ManagementApi.Organizations.Roles.IRolesClient Roles { get; }
-
     /// <summary>
     /// Retrieve detailed list of all Organizations available in your tenant. For more information, see Auth0 Organizations.
     ///
     /// This endpoint supports two types of pagination:
-    ///
-    /// - Offset pagination
-    /// - Checkpoint pagination
+    /// <list type="bullet">
+    /// <item><description>Offset pagination</description></item>
+    /// <item><description>Checkpoint pagination</description></item>
+    /// </list>
     ///
     /// Checkpoint pagination must be used if you need to retrieve more than 1000 organizations.
     ///
-    /// **Checkpoint Pagination**
+    /// <para>Checkpoint Pagination</para>
     ///
     /// To search by checkpoint, use the following parameters:
+    /// <list type="bullet">
+    /// <item><description><c>from</c>: Optional id from which to start selection.</description></item>
+    /// <item><description><c>take</c>: The total number of entries to retrieve when using the <c>from</c> parameter. Defaults to 50.</description></item>
+    /// </list>
     ///
-    /// - `from`: Optional id from which to start selection.
-    /// - `take`: The total number of entries to retrieve when using the `from` parameter. Defaults to 50.
-    ///
-    /// **Note**: The first time you call this endpoint using checkpoint pagination, omit the `from` parameter. If there are more results, a `next` value is included in the response. You can use this for subsequent API calls. When `next` is no longer included in the response, no pages are remaining.
+    /// <b>Note</b>: The first time you call this endpoint using checkpoint pagination, omit the <c>from</c> parameter. If there are more results, a <c>next</c> value is included in the response. You can use this for subsequent API calls. When <c>next</c> is no longer included in the response, no pages are remaining.
     /// </summary>
     private WithRawResponseTask<ListOrganizationsPaginatedResponseContent> ListInternalAsync(
         ListOrganizationsRequestParameters request,
@@ -480,18 +476,6 @@ public partial class OrganizationsClient : IOrganizationsClient
                                 Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
                             }
                         );
-                    case 404:
-                        throw new NotFoundError(
-                            JsonUtils.Deserialize<object>(responseBody),
-                            rawResponse: new Auth0.ManagementApi.RawResponse()
-                            {
-                                StatusCode = response.Raw.StatusCode,
-                                Url =
-                                    response.Raw.RequestMessage?.RequestUri
-                                    ?? new Uri("about:blank"),
-                                Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
-                            }
-                        );
                     case 429:
                         throw new TooManyRequestsError(
                             JsonUtils.Deserialize<object>(responseBody),
@@ -626,18 +610,6 @@ public partial class OrganizationsClient : IOrganizationsClient
                         );
                     case 403:
                         throw new ForbiddenError(
-                            JsonUtils.Deserialize<object>(responseBody),
-                            rawResponse: new Auth0.ManagementApi.RawResponse()
-                            {
-                                StatusCode = response.Raw.StatusCode,
-                                Url =
-                                    response.Raw.RequestMessage?.RequestUri
-                                    ?? new Uri("about:blank"),
-                                Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
-                            }
-                        );
-                    case 404:
-                        throw new NotFoundError(
                             JsonUtils.Deserialize<object>(responseBody),
                             rawResponse: new Auth0.ManagementApi.RawResponse()
                             {
@@ -959,20 +931,22 @@ public partial class OrganizationsClient : IOrganizationsClient
     /// Retrieve detailed list of all Organizations available in your tenant. For more information, see Auth0 Organizations.
     ///
     /// This endpoint supports two types of pagination:
-    ///
-    /// - Offset pagination
-    /// - Checkpoint pagination
+    /// <list type="bullet">
+    /// <item><description>Offset pagination</description></item>
+    /// <item><description>Checkpoint pagination</description></item>
+    /// </list>
     ///
     /// Checkpoint pagination must be used if you need to retrieve more than 1000 organizations.
     ///
-    /// **Checkpoint Pagination**
+    /// <para>Checkpoint Pagination</para>
     ///
     /// To search by checkpoint, use the following parameters:
+    /// <list type="bullet">
+    /// <item><description><c>from</c>: Optional id from which to start selection.</description></item>
+    /// <item><description><c>take</c>: The total number of entries to retrieve when using the <c>from</c> parameter. Defaults to 50.</description></item>
+    /// </list>
     ///
-    /// - `from`: Optional id from which to start selection.
-    /// - `take`: The total number of entries to retrieve when using the `from` parameter. Defaults to 50.
-    ///
-    /// **Note**: The first time you call this endpoint using checkpoint pagination, omit the `from` parameter. If there are more results, a `next` value is included in the response. You can use this for subsequent API calls. When `next` is no longer included in the response, no pages are remaining.
+    /// <b>Note</b>: The first time you call this endpoint using checkpoint pagination, omit the <c>from</c> parameter. If there are more results, a <c>next</c> value is included in the response. You can use this for subsequent API calls. When <c>next</c> is no longer included in the response, no pages are remaining.
     /// </summary>
     /// <example><code>
     /// await client.Organizations.ListAsync(
@@ -1019,7 +993,7 @@ public partial class OrganizationsClient : IOrganizationsClient
     }
 
     /// <summary>
-    /// Create a new Organization within your tenant.  To learn more about Organization settings, behavior, and configuration options, review [Create Your First Organization](https://auth0.com/docs/manage-users/organizations/create-first-organization).
+    /// Create a new Organization within your tenant.  To learn more about Organization settings, behavior, and configuration options, review <see href="https://auth0.com/docs/manage-users/organizations/create-first-organization">Create Your First Organization</see>.
     /// </summary>
     /// <example><code>
     /// await client.Organizations.CreateAsync(new CreateOrganizationRequestContent { Name = "name" });
@@ -1072,7 +1046,7 @@ public partial class OrganizationsClient : IOrganizationsClient
     /// <summary>
     /// Remove an Organization from your tenant.  This action cannot be undone.
     ///
-    /// **Note**: Members are automatically disassociated from an Organization when it is deleted. However, this action does **not** delete these users from your tenant.
+    /// <b>Note</b>: Members are automatically disassociated from an Organization when it is deleted. However, this action does <b>not</b> delete these users from your tenant.
     /// </summary>
     /// <example><code>
     /// await client.Organizations.DeleteAsync("id");
@@ -1087,7 +1061,7 @@ public partial class OrganizationsClient : IOrganizationsClient
     }
 
     /// <summary>
-    /// Update the details of a specific [Organization](https://auth0.com/docs/manage-users/organizations/configure-organizations/create-organizations), such as name and display name, branding options, and metadata.
+    /// Update the details of a specific <see href="https://auth0.com/docs/manage-users/organizations/configure-organizations/create-organizations">Organization</see>, such as name and display name, branding options, and metadata.
     /// </summary>
     /// <example><code>
     /// await client.Organizations.UpdateAsync("id", new UpdateOrganizationRequestContent());

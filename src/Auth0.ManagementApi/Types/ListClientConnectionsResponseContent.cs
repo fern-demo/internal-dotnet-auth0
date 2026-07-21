@@ -11,7 +11,8 @@ public record ListClientConnectionsResponseContent : IJsonOnDeserialized, IJsonO
         new Dictionary<string, object?>();
 
     [JsonPropertyName("connections")]
-    public IEnumerable<ConnectionForList> Connections { get; set; } = new List<ConnectionForList>();
+    public IEnumerable<ConnectionResponseContent> Connections { get; set; } =
+        new List<ConnectionResponseContent>();
 
     /// <summary>
     /// Encoded next token

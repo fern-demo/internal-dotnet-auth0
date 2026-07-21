@@ -14,7 +14,7 @@ public partial class OrganizationsClient : IOrganizationsClient
     }
 
     /// <summary>
-    /// Retrieve list of the specified user's current Organization memberships. User must be specified by user ID. For more information, review [Auth0 Organizations](https://auth0.com/docs/manage-users/organizations).
+    /// Retrieve list of the specified user's current Organization memberships. User must be specified by user ID. For more information, review <see href="https://auth0.com/docs/manage-users/organizations">Auth0 Organizations</see>.
     /// </summary>
     private WithRawResponseTask<ListUserOrganizationsOffsetPaginatedResponseContent> ListInternalAsync(
         string id,
@@ -138,18 +138,6 @@ public partial class OrganizationsClient : IOrganizationsClient
                                 Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
                             }
                         );
-                    case 404:
-                        throw new NotFoundError(
-                            JsonUtils.Deserialize<object>(responseBody),
-                            rawResponse: new Auth0.ManagementApi.RawResponse()
-                            {
-                                StatusCode = response.Raw.StatusCode,
-                                Url =
-                                    response.Raw.RequestMessage?.RequestUri
-                                    ?? new Uri("about:blank"),
-                                Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
-                            }
-                        );
                     case 429:
                         throw new TooManyRequestsError(
                             JsonUtils.Deserialize<object>(responseBody),
@@ -183,7 +171,7 @@ public partial class OrganizationsClient : IOrganizationsClient
     }
 
     /// <summary>
-    /// Retrieve list of the specified user's current Organization memberships. User must be specified by user ID. For more information, review [Auth0 Organizations](https://auth0.com/docs/manage-users/organizations).
+    /// Retrieve list of the specified user's current Organization memberships. User must be specified by user ID. For more information, review <see href="https://auth0.com/docs/manage-users/organizations">Auth0 Organizations</see>.
     /// </summary>
     /// <example><code>
     /// await client.Users.Organizations.ListAsync(

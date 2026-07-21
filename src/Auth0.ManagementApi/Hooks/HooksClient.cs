@@ -17,7 +17,7 @@ public partial class HooksClient : IHooksClient
     public ISecretsClient Secrets { get; }
 
     /// <summary>
-    /// Retrieve all [hooks](https://auth0.com/docs/hooks). Accepts a list of fields to include or exclude in the result.
+    /// Retrieve all <see href="https://auth0.com/docs/hooks">hooks</see>. Accepts a list of fields to include or exclude in the result.
     /// </summary>
     private WithRawResponseTask<ListHooksOffsetPaginatedResponseContent> ListInternalAsync(
         ListHooksRequestParameters request,
@@ -780,7 +780,7 @@ public partial class HooksClient : IHooksClient
     }
 
     /// <summary>
-    /// Retrieve all [hooks](https://auth0.com/docs/hooks). Accepts a list of fields to include or exclude in the result.
+    /// Retrieve all <see href="https://auth0.com/docs/hooks">hooks</see>. Accepts a list of fields to include or exclude in the result.
     /// </summary>
     /// <example><code>
     /// await client.Hooks.ListAsync(
@@ -854,7 +854,7 @@ public partial class HooksClient : IHooksClient
     }
 
     /// <summary>
-    /// Retrieve [a hook](https://auth0.com/docs/hooks) by its ID. Accepts a list of fields to include in the result.
+    /// Retrieve <see href="https://auth0.com/docs/hooks">a hook</see> by its ID. Accepts a list of fields to include in the result.
     /// </summary>
     /// <example><code>
     /// await client.Hooks.GetAsync("id", new GetHookRequestParameters { Fields = "fields" });

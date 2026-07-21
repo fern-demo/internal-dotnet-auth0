@@ -14,9 +14,6 @@ public record CreateConnectionRequestContentOidc : IJsonOnDeserialized
     private readonly IDictionary<string, JsonElement> _extensionData =
         new Dictionary<string, JsonElement>();
 
-    [JsonPropertyName("strategy")]
-    public required CreateConnectionRequestContentOidcStrategy Strategy { get; set; }
-
     [Optional]
     [JsonPropertyName("authentication")]
     public ConnectionAuthenticationPurpose? Authentication { get; set; }
@@ -26,38 +23,12 @@ public record CreateConnectionRequestContentOidc : IJsonOnDeserialized
     public ConnectionConnectedAccountsPurposeXaa? ConnectedAccounts { get; set; }
 
     [Optional]
-    [JsonPropertyName("cross_app_access_requesting_app")]
-    public CrossAppAccessRequestingApp? CrossAppAccessRequestingApp { get; set; }
-
-    [Optional]
     [JsonPropertyName("options")]
     public ConnectionOptionsOidc? Options { get; set; }
 
     [Optional]
     [JsonPropertyName("show_as_button")]
     public bool? ShowAsButton { get; set; }
-
-    [JsonPropertyName("name")]
-    public required string Name { get; set; }
-
-    /// <summary>
-    /// Use of this property is NOT RECOMMENDED. Use the PATCH /v2/connections/{id}/clients endpoint to enable the connection for a set of clients.
-    /// </summary>
-    [Optional]
-    [JsonPropertyName("enabled_clients")]
-    public IEnumerable<string>? EnabledClients { get; set; }
-
-    [Optional]
-    [JsonPropertyName("display_name")]
-    public string? DisplayName { get; set; }
-
-    [Optional]
-    [JsonPropertyName("is_domain_connection")]
-    public bool? IsDomainConnection { get; set; }
-
-    [Optional]
-    [JsonPropertyName("metadata")]
-    public Dictionary<string, string?>? Metadata { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();

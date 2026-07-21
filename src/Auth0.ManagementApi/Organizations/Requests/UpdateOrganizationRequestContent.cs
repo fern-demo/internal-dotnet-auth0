@@ -32,10 +32,6 @@ public record UpdateOrganizationRequestContent
     [JsonPropertyName("token_quota")]
     public Optional<UpdateTokenQuota?> TokenQuota { get; set; }
 
-    [Optional]
-    [JsonPropertyName("third_party_client_access")]
-    public OrganizationThirdPartyClientAccessEnum? ThirdPartyClientAccess { get; set; }
-
     /// <inheritdoc />
     public override string ToString()
     {

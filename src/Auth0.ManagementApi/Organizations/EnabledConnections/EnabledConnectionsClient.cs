@@ -150,18 +150,6 @@ public partial class EnabledConnectionsClient : IEnabledConnectionsClient
                                 Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
                             }
                         );
-                    case 404:
-                        throw new NotFoundError(
-                            JsonUtils.Deserialize<object>(responseBody),
-                            rawResponse: new Auth0.ManagementApi.RawResponse()
-                            {
-                                StatusCode = response.Raw.StatusCode,
-                                Url =
-                                    response.Raw.RequestMessage?.RequestUri
-                                    ?? new Uri("about:blank"),
-                                Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
-                            }
-                        );
                     case 429:
                         throw new TooManyRequestsError(
                             JsonUtils.Deserialize<object>(responseBody),
@@ -309,18 +297,6 @@ public partial class EnabledConnectionsClient : IEnabledConnectionsClient
                                 Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
                             }
                         );
-                    case 404:
-                        throw new NotFoundError(
-                            JsonUtils.Deserialize<object>(responseBody),
-                            rawResponse: new Auth0.ManagementApi.RawResponse()
-                            {
-                                StatusCode = response.Raw.StatusCode,
-                                Url =
-                                    response.Raw.RequestMessage?.RequestUri
-                                    ?? new Uri("about:blank"),
-                                Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
-                            }
-                        );
                     case 429:
                         throw new TooManyRequestsError(
                             JsonUtils.Deserialize<object>(responseBody),
@@ -455,18 +431,6 @@ public partial class EnabledConnectionsClient : IEnabledConnectionsClient
                                 Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
                             }
                         );
-                    case 404:
-                        throw new NotFoundError(
-                            JsonUtils.Deserialize<object>(responseBody),
-                            rawResponse: new Auth0.ManagementApi.RawResponse()
-                            {
-                                StatusCode = response.Raw.StatusCode,
-                                Url =
-                                    response.Raw.RequestMessage?.RequestUri
-                                    ?? new Uri("about:blank"),
-                                Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
-                            }
-                        );
                     case 429:
                         throw new TooManyRequestsError(
                             JsonUtils.Deserialize<object>(responseBody),
@@ -575,18 +539,6 @@ public partial class EnabledConnectionsClient : IEnabledConnectionsClient
                         );
                     case 403:
                         throw new ForbiddenError(
-                            JsonUtils.Deserialize<object>(responseBody),
-                            rawResponse: new Auth0.ManagementApi.RawResponse()
-                            {
-                                StatusCode = response.Raw.StatusCode,
-                                Url =
-                                    response.Raw.RequestMessage?.RequestUri
-                                    ?? new Uri("about:blank"),
-                                Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
-                            }
-                        );
-                    case 404:
-                        throw new NotFoundError(
                             JsonUtils.Deserialize<object>(responseBody),
                             rawResponse: new Auth0.ManagementApi.RawResponse()
                             {
@@ -749,18 +701,6 @@ public partial class EnabledConnectionsClient : IEnabledConnectionsClient
                                 Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
                             }
                         );
-                    case 404:
-                        throw new NotFoundError(
-                            JsonUtils.Deserialize<object>(responseBody),
-                            rawResponse: new Auth0.ManagementApi.RawResponse()
-                            {
-                                StatusCode = response.Raw.StatusCode,
-                                Url =
-                                    response.Raw.RequestMessage?.RequestUri
-                                    ?? new Uri("about:blank"),
-                                Headers = ResponseHeaders.FromHttpResponseMessage(response.Raw),
-                            }
-                        );
                     case 429:
                         throw new TooManyRequestsError(
                             JsonUtils.Deserialize<object>(responseBody),
@@ -846,7 +786,7 @@ public partial class EnabledConnectionsClient : IEnabledConnectionsClient
     /// <summary>
     /// Enable a specific connection for a given Organization. To enable a connection, it must already exist within your tenant; connections cannot be created through this action.
     ///
-    /// [Connections](https://auth0.com/docs/authenticate/identity-providers) represent the relationship between Auth0 and a source of users. Available types of connections include database, enterprise, and social.
+    /// <see href="https://auth0.com/docs/authenticate/identity-providers">Connections</see> represent the relationship between Auth0 and a source of users. Available types of connections include database, enterprise, and social.
     /// </summary>
     /// <example><code>
     /// await client.Organizations.EnabledConnections.AddAsync(
@@ -887,7 +827,7 @@ public partial class EnabledConnectionsClient : IEnabledConnectionsClient
     /// <summary>
     /// Disable a specific connection for an Organization. Once disabled, Organization members can no longer use that connection to authenticate.
     ///
-    /// **Note**: This action does not remove the connection from your tenant.
+    /// <b>Note</b>: This action does not remove the connection from your tenant.
     /// </summary>
     /// <example><code>
     /// await client.Organizations.EnabledConnections.DeleteAsync("id", "connectionId");

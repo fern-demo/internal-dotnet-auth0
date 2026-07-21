@@ -43,10 +43,6 @@ public record UpdateOrganizationResponseContent : IJsonOnDeserialized, IJsonOnSe
     [JsonPropertyName("token_quota")]
     public TokenQuota? TokenQuota { get; set; }
 
-    [Optional]
-    [JsonPropertyName("third_party_client_access")]
-    public OrganizationThirdPartyClientAccessEnum? ThirdPartyClientAccess { get; set; }
-
     [JsonIgnore]
     public AdditionalProperties AdditionalProperties { get; set; } = new();
 

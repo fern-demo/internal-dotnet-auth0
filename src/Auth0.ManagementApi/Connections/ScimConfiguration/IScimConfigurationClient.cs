@@ -18,7 +18,7 @@ public partial interface IScimConfigurationClient
     );
 
     /// <summary>
-    /// Retrieves a scim configuration by its `connectionId`.
+    /// Retrieves a scim configuration by its <c>connectionId</c>.
     /// </summary>
     WithRawResponseTask<GetScimConfigurationResponseContent> GetAsync(
         string id,
@@ -37,7 +37,7 @@ public partial interface IScimConfigurationClient
     );
 
     /// <summary>
-    /// Deletes a scim configuration by its `connectionId`.
+    /// Deletes a scim configuration by its <c>connectionId</c>.
     /// </summary>
     WithRawResponseTask DeleteAsync(
         string id,
@@ -46,7 +46,7 @@ public partial interface IScimConfigurationClient
     );
 
     /// <summary>
-    /// Update a scim configuration by its `connectionId`.
+    /// Update a scim configuration by its <c>connectionId</c>.
     /// </summary>
     WithRawResponseTask<UpdateScimConfigurationResponseContent> UpdateAsync(
         string id,
@@ -56,7 +56,7 @@ public partial interface IScimConfigurationClient
     );
 
     /// <summary>
-    /// Retrieves a scim configuration's default mapping by its `connectionId`.
+    /// Retrieves a scim configuration's default mapping by its <c>connectionId</c>.
     /// </summary>
     WithRawResponseTask<GetScimConfigurationDefaultMappingResponseContent> GetDefaultMappingAsync(
         string id,

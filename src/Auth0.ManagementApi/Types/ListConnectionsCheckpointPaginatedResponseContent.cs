@@ -4,6 +4,9 @@ using global::System.Text.Json.Serialization;
 
 namespace Auth0.ManagementApi;
 
+/// <summary>
+/// Checkpoint paginated list of connections
+/// </summary>
 [Serializable]
 public record ListConnectionsCheckpointPaginatedResponseContent : IJsonOnDeserialized
 {
@@ -18,9 +21,9 @@ public record ListConnectionsCheckpointPaginatedResponseContent : IJsonOnDeseria
     [JsonPropertyName("next")]
     public string? Next { get; set; }
 
-    [Optional]
     [JsonPropertyName("connections")]
-    public IEnumerable<ConnectionForList>? Connections { get; set; }
+    public IEnumerable<ConnectionResponseContent> Connections { get; set; } =
+        new List<ConnectionResponseContent>();
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
